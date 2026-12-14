@@ -10913,7 +10913,8 @@ class DynamicIslandController:
 
         # 1. KDE Plasma Wayland / X11: kscreen-doctor -j (priority == 1)
         try:
-            out = subprocess.check_output(["kscreen-doctor", "-j"], stderr=subprocess.DEVNULL, timeout=2).decode("utf-8", errors="ignore")
+            clean_env = {k: v for k, v in os.environ.items() if k != "QT_QPA_PLATFORM"}
+            out = subprocess.check_output(["kscreen-doctor", "-j"], env=clean_env, stderr=subprocess.DEVNULL, timeout=2).decode("utf-8", errors="ignore")
             data = json.loads(out)
             best_out = None
             best_prio = 999999
